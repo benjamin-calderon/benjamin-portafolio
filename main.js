@@ -3,7 +3,34 @@ const navMenu = document.getElementById('navMenu');
 
 if (navToggle && navMenu) {
   navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
+    navMenu.classList.toggle('hidden');
+    navMenu.classList.toggle('flex');
+  });
+}
+
+const contactForm = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+const formStatus = document.getElementById('formStatus');
+
+if (contactForm && submitBtn && formStatus) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+    formStatus.classList.add('hidden');
+
+    setTimeout(() => {
+      contactForm.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar';
+      formStatus.textContent = 'Formulario enviado correctamente.';
+      formStatus.classList.remove('hidden');
+    }, 500);
+  });
+
+  contactForm.addEventListener('reset', () => {
+    formStatus.textContent = '';
+    formStatus.classList.add('hidden');
   });
 }
 

@@ -4,71 +4,108 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Benjamin Calderón | Programación</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="/assets/logo.png" type="image/x-icon">
+  <link rel="icon" href="assets/logo.png" type="image/png">
 </head>
-<body>
+<body class="min-h-screen text-white font-sans leading-relaxed flex flex-col">
 
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="index.html" class="brand-wrapper">
-        <span class="brand-title">Benjamin Calderón</span>
-        <span class="brand-subtitle">Programación - Práctica Profesional (Chile)</span>
+  <header class="sticky top-0 z-50 bg-[#161619]/95 backdrop-blur-sm border-b border-[#222227] mb-10">
+    <div class="max-w-[900px] mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex flex-col text-white no-underline">
+        <span class="text-lg font-bold text-white">Benjamin Calderón</span>
+        <span class="text-sm text-[#cccccc]">Programación - Práctica Profesional (Chile)</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">Menú</button>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html" class="nav-link active">Inicio</a></li>
-        <li><a href="quien_soy.html" class="nav-link">Quién Soy</a></li>
-        <li><a href="estudios.html" class="nav-link">Estudios</a></li>
-        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+      <button id="navToggle" aria-label="Abrir menú" class="md:hidden bg-transparent border border-[#222227] text-white text-sm px-3 py-1.5 rounded-sm">Menú</button>
+      <ul id="navMenu" class="hidden md:flex flex-col md:flex-row w-full md:w-auto mt-3 md:mt-0 pt-3 md:pt-0 border-t md:border-t-0 border-[#222227] list-none gap-3 md:gap-5 items-start md:items-center">
+        <li><a href="index.html" class="text-white font-semibold text-[0.95rem] py-1">Inicio</a></li>
+        <li><a href="quien_soy.html" class="text-[#cccccc] hover:text-white text-[0.95rem] py-1 transition-colors">Quién Soy</a></li>
+        <li><a href="estudios.html" class="text-[#cccccc] hover:text-white text-[0.95rem] py-1 transition-colors">Estudios</a></li>
+        <li><a href="contacto.html" class="text-[#cccccc] hover:text-white text-[0.95rem] py-1 transition-colors">Contacto</a></li>
       </ul>
     </div>
   </header>
 
-  <main class="main-content">
-    <section class="content-section">
-      <h1 class="section-title">Perfil</h1>
-      <p class="bio-paragraph">
+  <main class="max-w-[900px] w-full mx-auto px-5 pb-16 flex-1 space-y-14">
+
+    <section>
+      <h1 class="text-2xl font-bold text-white mb-4">Perfil</h1>
+      <p class="text-base text-white leading-7 mb-5">
         Egresado de 4to medio de liceo técnico profesional, actualmente realizando la práctica profesional en el área de programación. Formación enfocada en lógica de desarrollo web y resolución de problemas.
       </p>
-
-      <div class="personal-data">
-        <p><strong>Nombre:</strong> Benjamin Calderón</p>
-        <p><strong>Edad:</strong> 17 años</p>
-        <p><strong>Qué estudio:</strong> Programación</p>
-        <p><strong>Situación:</strong> Práctica Profesional (Chile)</p>
-        <p><strong>Gustos:</strong> Jugar, programar y ver anime</p>
+      <div class="flex flex-col gap-2.5 my-5 text-base">
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Nombre:</strong> Benjamin Calderón</p>
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Edad:</strong> 17 años</p>
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Qué estudio:</strong> Programación</p>
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Situación:</strong> Práctica Profesional (Chile)</p>
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Gustos:</strong> Jugar, programar y ver anime</p>
       </div>
-
-      <p class="mc-note">Nivel 17 TP - Logro: Egresado de 4to medio y en Práctica Profesional</p>
+      <p class="text-sm text-[#cccccc] mt-4">Nivel 17 TP - Logro: Egresado de 4to medio y en Práctica Profesional</p>
     </section>
 
-    <section class="content-section">
-      <h2 class="section-title">Trabajos Realizados</h2>
-
-      <article class="project-item">
-        <h3 class="project-heading">Desarrollo de juegos para página de mi liceo (ICV o IBC)</h3>
-        <p class="project-category">Proyecto Escolar Técnico</p>
-        <p class="project-text">
+    <section>
+      <h2 class="text-2xl font-bold text-white mb-4">Trabajos Realizados</h2>
+      <article class="space-y-2">
+        <h3 class="text-lg font-bold text-white">Desarrollo de juegos para página de mi liceo (ICV o IBC)</h3>
+        <p class="text-sm text-[#cccccc]">Proyecto Escolar Técnico</p>
+        <p class="text-base text-white leading-7 pt-1">
           Mejorar el proceso de interactividad entre los estudiantes y apoderados con la página del liceo, mostrar nuevas catástrofes que pueden ocurrir y maneras interactivas de probarlas y saber cómo protegerse.
         </p>
-        <div class="tech-row">
+        <div class="flex flex-wrap gap-4 text-sm text-[#cccccc] pt-2">
           <span>JavaScript</span>
           <span>HTML5</span>
           <span>CSS3</span>
         </div>
       </article>
     </section>
+
+    <section>
+      <h2 class="text-2xl font-bold text-white mb-4">Habilidades Base</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="space-y-1.5">
+          <h3 class="text-base font-bold text-white">Maquetación Web</h3>
+          <p class="text-sm text-[#cccccc] leading-6">Estructura en HTML5, estilos responsivos con CSS3 y Tailwind CSS adaptable a celulares y escritorio.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-base font-bold text-white">Programación</h3>
+          <p class="text-sm text-[#cccccc] leading-6">Lógica algorítmica, interactividad en navegador con JavaScript y nociones de servidor en PHP.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-base font-bold text-white">Bases de Datos</h3>
+          <p class="text-sm text-[#cccccc] leading-6">Consultas básicas y estructura de tablas relacionales utilizando MySQL en entorno local.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold text-white mb-4">Etapa Actual</h2>
+      <p class="text-base text-white leading-7 mb-3">
+        Enfocado en cumplir mi práctica profesional aplicando lo aprendido en el liceo técnico, manteniendo el orden en el código y aprendiendo del trabajo real en equipo.
+      </p>
+      <p class="text-sm text-[#cccccc]">Modalidad técnica de nivel medio - Chile</p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold text-white mb-4">Contacto Directo</h2>
+      <p class="text-base text-white leading-7 mb-4">
+        Disponible para consultas relacionadas con mi práctica profesional, colaboración o proyectos web iniciales.
+      </p>
+      <div class="flex flex-wrap gap-6 text-sm">
+        <a href="contacto.html" class="text-white underline hover:text-[#cccccc]">Ir a Contacto</a>
+        <a href="mailto:benjamin.calderon.villalon@gmail.com" class="text-white underline hover:text-[#cccccc]">benjamin.calderon.villalon@gmail.com</a>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <footer class="border-t border-[#222227] bg-[#161619]/95 py-8 px-5 text-center text-sm text-[#cccccc]">
+    <div class="max-w-[900px] mx-auto flex flex-col items-center gap-4">
       <p>&copy; 2026 Benjamin Calderón - Técnico en Programación - Chile</p>
-      <div class="footer-social-row">
-        <a href="https://wa.me/56982897727">WhatsApp</a>
-        <a href="https://linkedin.com">LinkedIn</a>
-        <a href="https://github.com/benjamin-calderon">GitHub</a>
-        <a href="mailto:benjamin.calderon.villalon@gmail.com">Correo</a>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="https://wa.me/56982897727" class="text-[#cccccc] underline hover:text-white">WhatsApp</a>
+        <a href="https://linkedin.com" class="text-[#cccccc] underline hover:text-white">LinkedIn</a>
+        <a href="https://github.com/benjamin-calderon" class="text-[#cccccc] underline hover:text-white">GitHub</a>
+        <a href="mailto:benjamin.calderon.villalon@gmail.com" class="text-[#cccccc] underline hover:text-white">Correo</a>
       </div>
     </div>
   </footer>
