@@ -8,29 +8,55 @@ if (navToggle && navMenu) {
   });
 }
 
-const contactForm = document.getElementById('contactForm');
+if (typeof emailjs !== 'undefined') {
+  (function () {
+    emailjs.init('V0GhNysnrCSlaaio1');
+  })();
+}
+
+const contactForm = document.getElementById('contact-form');
 const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
 
-if (contactForm && submitBtn && formStatus) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
-    formStatus.classList.add('hidden');
+if (contactForm) {
+  contactForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
+    if (formStatus) {
+      formStatus.classList.add('hidden');
+    }
 
-    setTimeout(() => {
-      contactForm.reset();
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar';
-      formStatus.textContent = 'Formulario enviado correctamente.';
-      formStatus.classList.remove('hidden');
-    }, 500);
+    emailjs.sendForm('service_rvd8akh', 'template_jjt02c8', this).then(
+      function () {
+        alert('¡Correo enviado con éxito!');
+        contactForm.reset();
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar';
+        }
+        if (formStatus) {
+          formStatus.textContent = '¡Correo enviado con éxito!';
+          formStatus.classList.remove('hidden');
+        }
+      },
+      function (error) {
+        alert('Error al enviar: ' + JSON.stringify(error));
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar';
+        }
+      }
+    );
   });
 
-  contactForm.addEventListener('reset', () => {
-    formStatus.textContent = '';
-    formStatus.classList.add('hidden');
+  contactForm.addEventListener('reset', function () {
+    if (formStatus) {
+      formStatus.textContent = '';
+      formStatus.classList.add('hidden');
+    }
   });
 }
 
