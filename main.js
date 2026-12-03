@@ -29,7 +29,7 @@ if (contactForm) {
       formStatus.classList.add('hidden');
     }
 
-    emailjs.sendForm('service_rvd8akh', 'template_jjt02c8', this).then(
+    emailjs.sendForm('service_24w88ad', 'template_jjt02c8', this).then(
       function () {
         alert('¡Correo enviado con éxito!');
         contactForm.reset();
