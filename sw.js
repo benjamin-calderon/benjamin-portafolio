@@ -1,4 +1,4 @@
-const CACHE_NAME = 'Portafolio-Benjamín-v1';
+const CACHE_NAME = 'Portafolio-Benjamín-v2';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -10,7 +10,7 @@ const urlsToCache = [
   '/manifest.json',
   '/assets/logo.png',
   '/assets/logo_512x512.png',
-  '/assets/logo_1192x1192.png',
+  '/assets/logo_192x192.png',
   '/assets/MusicaDeFondo.mp3',
   '/assets/sword.png',
   '/assets/font.jpg',
