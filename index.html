@@ -6,6 +6,7 @@
   <title>Benjamin Calderón | Programación</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/logo.png" type="image/png">
 </head>
 <body class="min-h-screen text-white font-sans leading-relaxed flex flex-col">
@@ -111,5 +112,18 @@
   </footer>
 
   <script src="main.js"></script>
+  <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado:', registration);
+                    })
+                    .catch(error => {
+                        console.error('Error al registrar el Service Worker:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 </html>
