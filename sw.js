@@ -8,6 +8,7 @@ const urlsToCache = [
   '/main.js',
   '/style.css',
   '/manifest.json',
+  '/assets/logo.png',
   '/assets/logo_512x512.png',
   '/assets/logo_1192x1192.png',
   '/assets/MusicaDeFondo.mp3',
