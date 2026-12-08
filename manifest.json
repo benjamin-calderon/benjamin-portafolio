@@ -21,6 +21,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/logo_1192x1192.png",
+      "sizes": "1192x1192",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

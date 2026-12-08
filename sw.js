@@ -9,7 +9,7 @@ const urlsToCache = [
   '/style.css',
   '/manifest.json',
   '/assets/logo_512x512.png',
-  '/assets/logo_192x192.png',
+  '/assets/logo_1192x1192.png',
   '/assets/MusicaDeFondo.mp3',
   '/assets/sword.png',
   '/assets/font.jpg',
