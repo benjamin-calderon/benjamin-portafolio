@@ -4,72 +4,97 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contacto | Benjamin Calderón</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/logo.png" type="image/png">
 </head>
-<body>
+<body class="min-h-screen text-white font-sans leading-relaxed flex flex-col">
 
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="index.html" class="brand-wrapper">
-        <span class="brand-title">Benjamin Calderón</span>
-        <span class="brand-subtitle">Programación - Práctica Profesional (Chile)</span>
+  <header class="sticky top-0 z-50 bg-[#161619]/95 backdrop-blur-sm border-b border-[#222227] mb-10">
+    <div class="max-w-[900px] mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex flex-col text-white no-underline">
+        <span class="text-lg font-bold text-white">Benjamin Calderón</span>
+        <span class="text-sm text-[#cccccc]">Programación - Práctica Profesional (Chile)</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">Menú</button>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="index.html" class="nav-link">Inicio</a></li>
-        <li><a href="quien_soy.html" class="nav-link">Quién Soy</a></li>
-        <li><a href="estudios.html" class="nav-link">Estudios</a></li>
-        <li><a href="contacto.html" class="nav-link active">Contacto</a></li>
+      <button id="navToggle" aria-label="Abrir menú" class="md:hidden bg-transparent border border-[#222227] text-white text-sm px-3 py-1.5 rounded-sm">Menú</button>
+      <ul id="navMenu" class="hidden md:flex flex-col md:flex-row w-full md:w-auto mt-3 md:mt-0 pt-3 md:pt-0 border-t md:border-t-0 border-[#222227] list-none gap-3 md:gap-5 items-start md:items-center">
+        <li><a href="index.html" class="text-[#cccccc] hover:text-white text-[0.95rem] py-1 transition-colors">Inicio</a></li>
+        <li><a href="quien_soy.html" class="text-[#cccccc] hover:text-white text-[0.95rem] py-1 transition-colors">Quién Soy</a></li>
+        <li><a href="estudios.html" class="text-[#cccccc] hover:text-white text-[0.95rem] py-1 transition-colors">Estudios</a></li>
+        <li><a href="contacto.html" class="text-white font-semibold text-[0.95rem] py-1">Contacto</a></li>
       </ul>
     </div>
   </header>
 
-  <main class="main-content">
-    <section class="content-section">
-      <h1 class="section-title">Contacto</h1>
+  <main class="max-w-[900px] w-full mx-auto px-5 pb-16 flex-1 space-y-14">
 
-      <div class="contact-grid">
-        <div class="contact-lines">
-          <div class="personal-data">
-            <p><strong>Ubicación:</strong> Chile</p>
-            <p><strong>Correo:</strong> <a href="mailto:benjamin.calderon.villalon@gmail.com">benjamin.calderon.villalon@gmail.com</a></p>
-            <p><strong>Situación:</strong> Práctica Profesional de Programación</p>
-          </div>
-
-          <div class="contact-links-list">
-            <a href="https://wa.me/56982897727">WhatsApp</a>
-            <a href="https://github.com/benjamin-calderon">GitHub</a>
-            <a href="https://linkedin.com">LinkedIn</a>
-          </div>
-        </div>
-
-        <form class="form-block" action="#" method="POST" onsubmit="event.preventDefault(); alert('Mensaje enviado.');">
-          <div>
-            <label for="nombre" class="input-label">Nombre</label>
-            <input type="text" id="nombre" name="nombre" class="input-box" required>
-          </div>
-          <div>
-            <label for="email" class="input-label">Correo</label>
-            <input type="email" id="email" name="email" class="input-box" required>
-          </div>
-          <div>
-            <label for="mensaje" class="input-label">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" class="textarea-box" required></textarea>
-          </div>
-          <button type="submit" class="submit-btn">Enviar</button>
-        </form>
+    <section>
+      <h1 class="text-2xl font-bold text-white mb-4">Datos de Contacto</h1>
+      <div class="flex flex-col gap-2.5 text-base">
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Ubicación:</strong> Chile</p>
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Correo:</strong> <a href="mailto:benjamin.calderon.villalon@gmail.com" class="text-white underline hover:text-[#cccccc]">benjamin.calderon.villalon@gmail.com</a></p>
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">WhatsApp:</strong> +56 9 8289 7727</p>
+        <p><strong class="text-[#cccccc] font-semibold mr-1.5">Situación:</strong> Práctica Profesional de Programación</p>
       </div>
     </section>
+
+    <section>
+      <h2 class="text-2xl font-bold text-white mb-4">Enlaces Directos</h2>
+      <p class="text-base text-white leading-7 mb-4">
+        Perfiles y medios rápidos para comunicarte conmigo.
+      </p>
+      <div class="flex flex-wrap gap-6 text-base">
+        <a href="https://wa.me/56982897727" class="text-white underline hover:text-[#cccccc]">WhatsApp</a>
+        <a href="https://github.com/benjamin-calderon" class="text-white underline hover:text-[#cccccc]">GitHub</a>
+        <a href="https://linkedin.com" class="text-white underline hover:text-[#cccccc]">LinkedIn</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold text-white mb-4">Disponibilidad</h2>
+      <p class="text-base text-white leading-7">
+        Atento a mensajes por correo electrónico o WhatsApp para temas relacionados con mi práctica profesional, consultas técnicas o apoyo en desarrollo web.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold text-white mb-4">Enviar Mensaje</h2>
+      <form id="contact-form" class="flex flex-col gap-4 max-w-lg">
+        <div>
+          <label for="name" class="block text-sm text-[#cccccc] mb-1.5">Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre" required class="w-full bg-transparent border border-[#222227] focus:border-white focus:outline-none text-white placeholder-[#66666e] px-3 py-2 text-base rounded-sm">
+        </div>
+        <div>
+          <label for="email" class="block text-sm text-[#cccccc] mb-1.5">Correo</label>
+          <input type="email" id="email" name="email" placeholder="tu@correo.com" required class="w-full bg-transparent border border-[#222227] focus:border-white focus:outline-none text-white placeholder-[#66666e] px-3 py-2 text-base rounded-sm">
+        </div>
+        <div>
+          <label for="title" class="block text-sm text-[#cccccc] mb-1.5">Asunto</label>
+          <input type="text" id="title" name="title" placeholder="Motivo del mensaje" required class="w-full bg-transparent border border-[#222227] focus:border-white focus:outline-none text-white placeholder-[#66666e] px-3 py-2 text-base rounded-sm">
+        </div>
+        <div>
+          <label for="message" class="block text-sm text-[#cccccc] mb-1.5">Mensaje</label>
+          <textarea id="message" name="message" placeholder="Escribe tu mensaje..." required class="w-full min-h-[110px] resize-y bg-transparent border border-[#222227] focus:border-white focus:outline-none text-white placeholder-[#66666e] px-3 py-2 text-base rounded-sm"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <button type="submit" id="submitBtn" class="bg-transparent border border-white text-white hover:bg-white hover:text-[#111113] disabled:opacity-50 px-6 py-2 text-base font-semibold rounded-sm transition-colors">Enviar</button>
+          <button type="reset" id="resetBtn" class="bg-transparent border border-[#222227] text-[#cccccc] hover:border-white hover:text-white px-5 py-2 text-base rounded-sm transition-colors">Limpiar</button>
+        </div>
+        <p id="formStatus" class="hidden text-sm text-white pt-1" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <footer class="border-t border-[#222227] bg-[#161619]/95 py-8 px-5 text-center text-sm text-[#cccccc]">
+    <div class="max-w-[900px] mx-auto flex flex-col items-center gap-4">
       <p>&copy; 2026 Benjamin Calderón - Técnico en Programación - Chile</p>
-      <div class="footer-social-row">
-        <a href="https://wa.me/56982897727">WhatsApp</a>
-        <a href="https://linkedin.com">LinkedIn</a>
-        <a href="https://github.com/benjamin-calderon">GitHub</a>
-        <a href="mailto:benjamin.calderon.villalon@gmail.com">Correo</a>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="https://wa.me/56982897727" class="text-[#cccccc] underline hover:text-white">WhatsApp</a>
+        <a href="https://linkedin.com" class="text-[#cccccc] underline hover:text-white">LinkedIn</a>
+        <a href="https://github.com/benjamin-calderon" class="text-[#cccccc] underline hover:text-white">GitHub</a>
+        <a href="mailto:benjamin.calderon.villalon@gmail.com" class="text-[#cccccc] underline hover:text-white">Correo</a>
       </div>
     </div>
   </footer>
